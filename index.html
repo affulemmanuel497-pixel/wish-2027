@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#032a19">
+<title>Happy New Year 2027</title>
+<meta property="og:title" content="A New Year wish for you">
+<meta property="og:description" content="Open it, then make your own.">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(#032a19,#020b07) fixed;color:#fff;font:16px/1.5 system-ui,-apple-system,Roboto,sans-serif;text-align:center;min-height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:430px;margin:auto;padding:36px 18px 20px}
+[hidden]{display:none!important}
+#who{color:#1ee67f;font-size:30px;font-weight:800;overflow-wrap:anywhere}
+.small{color:#a9d8c0}
+h1{font-size:50px;line-height:1.05;margin:10px 0}
+h1 span{display:block;font-size:96px;background:linear-gradient(#ffe38a,#e0a800);-webkit-background-clip:text;background-clip:text;color:transparent}
+#count{display:flex;justify-content:center;gap:8px;margin:22px 0}
+#count div{background:#ffffff14;border:1px solid #ffffff22;border-radius:14px;padding:10px 0;width:72px}
+#count b{display:block;font-size:26px}#count small{color:#a9d8c0;font-size:11px}
+.card{background:#fff;color:#14201a;border-radius:20px;padding:18px;margin-top:20px;text-align:left}
+label{font-weight:700}
+input{width:100%;font:inherit;padding:14px;margin:8px 0 12px;border:1px solid #d5ded9;border-radius:12px;outline-color:#00a651}
+button{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:800;border:0;border-radius:14px;padding:15px;cursor:pointer;background:linear-gradient(135deg,#063d24,#00a651);color:#fff}
+#copy{background:#ffffff14;border:1px solid #ffffff33;margin-top:10px}
+#share{margin-top:6px;background:#1ee67f;color:#032a19}
+.note{font-size:13px;color:#a9d8c0;text-align:left;margin-top:22px}
+footer{margin-top:22px;font-size:14px}footer img{width:20px;height:15px;vertical-align:-2px}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+  <section id="wish" hidden>
+    <p id="who"></p>
+    <p class="small">wishes you a</p>
+  </section>
+  <h1>Happy New Year<span>2027</span></h1>
+  <p class="small" id="line">May your year be full of peace, good health and progress.</p>
+  <div id="count"></div>
+  <section id="actions" hidden>
+    <button id="share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.500l7 3.500 3.500 7z"/><path d="m10 14 11-11"/></svg><span>Share on WhatsApp</span></button>
+    <button id="copy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H4v12"/></svg><span>Copy link</span></button>
+  </section>
+  <form class="card" id="form">
+    <label for="name" id="label">Make your own wish</label>
+    <input id="name" maxlength="30" placeholder="Type your name" autocomplete="given-name" required>
+    <button>Create my wish</button>
+  </form>
+  <div class="note">
+    <b>How it works:</b> type your name, create your wish and share the link. Your name is written inside the link, so anyone with the link can see it. The page does not save it. Messages are written by the person sharing, so only trust links from people you know.
+  </div>
+  <footer>Built by <b>Star King</b> <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20id%3D%22flag-icons-gh%22%20viewBox%3D%220%200%20640%20480%22%3E%0A%20%20%3Cpath%20fill%3D%22%23006b3f%22%20d%3D%22M0%200h640v480H0z%22/%3E%0A%20%20%3Cpath%20fill%3D%22%23fcd116%22%20d%3D%22M0%200h640v320H0z%22/%3E%0A%20%20%3Cpath%20fill%3D%22%23ce1126%22%20d%3D%22M0%200h640v160H0z%22/%3E%0A%20%20%3Cpath%20fill%3D%22%23000001%22%20d%3D%22m320%20160%2052%20160-136.1-98.9H404L268%20320z%22/%3E%0A%3C/svg%3E%0A" alt="Ghana flag"><br>App and Website Developer</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const clean = n => (n || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+const base = location.href.split(/[?#]/)[0];
+let from = clean(new URLSearchParams(location.search).get('from'));
+const link = () => base + '?from=' + encodeURIComponent(from);
+
+function show() {
+  if (!from) return;
+  $('wish').hidden = false;
+  $('actions').hidden = false;
+  $('who').textContent = from;
+  $('label').textContent = 'Now make your own';
+}
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const n = clean($('name').value);
+  if (!n) return;
+  from = n;
+  try { history.replaceState(null, '', link()); } catch {}
+  $('name').value = '';
+  show(); burst(); burst();
+  scrollTo({ top: 0, behavior: 'smooth' });
+};
+$('share').onclick = () => {
+  location.href = 'https://wa.me/?text=' + encodeURIComponent(from + ' sent you a New Year wish. Open it: ' + link());
+};
+$('copy').onclick = async () => {
+  const label = $('copy').querySelector('span');
+  try { await navigator.clipboard.writeText(link()); label.textContent = 'Link copied'; }
+  catch { prompt('Copy your link', link()); }
+  setTimeout(() => label.textContent = 'Copy link', 1500);
+};
+
+// Countdown to midnight on 1 January 2027 in the viewer's own time
+const target = new Date(2027, 0, 1).getTime();
+function tick() {
+  const s = Math.floor((target - Date.now()) / 1000);
+  if (s <= 0) { $('count').hidden = true; return; }
+  const parts = [[Math.floor(s / 86400), 'Days'], [Math.floor(s / 3600) % 24, 'Hours'], [Math.floor(s / 60) % 60, 'Minutes'], [s % 60, 'Seconds']];
+  $('count').innerHTML = parts.map(([v, t]) => `<div><b>${v}</b><small>${t}</small></div>`).join('');
+}
+tick(); setInterval(tick, 1000);
+
+// Fireworks
+const canvas = $('sky'), ctx = canvas.getContext('2d');
+let dots = [];
+function size() { canvas.width = innerWidth; canvas.height = innerHeight; }
+size(); addEventListener('resize', size);
+function burst() {
+  const x = Math.random() * canvas.width, y = 40 + Math.random() * canvas.height * .5;
+  const color = ['#1ee67f', '#ffd54a', '#ff6b6b', '#7ab8ff', '#ffffff'][Math.random() * 5 | 0];
+  for (let i = 0; i < 46; i++) {
+    const a = i / 46 * Math.PI * 2, v = 1 + Math.random() * 3;
+    dots.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, color });
+  }
+}
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  dots = dots.filter(d => d.life > 0);
+  for (const d of dots) {
+    d.x += d.vx; d.y += d.vy; d.vy += .03; d.life -= .014;
+    ctx.globalAlpha = Math.max(0, d.life); ctx.fillStyle = d.color;
+    ctx.beginPath(); ctx.arc(d.x, d.y, 2.2, 0, 7); ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(); burst(); setInterval(burst, 900); }
+show();
+</script>
+</body>
+</html>
